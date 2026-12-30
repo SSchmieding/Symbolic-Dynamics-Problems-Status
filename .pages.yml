@@ -1,0 +1,41 @@
+content:
+  - name: problems
+    label: Problems
+    type: collection
+    path: problems
+    filename: '{primary}.md'
+    format: yaml-frontmatter
+    fields:
+      - {name: title, label: Problem title, type: string, required: true}
+      - {name: topic, label: Topic, type: string, required: true}
+      - name: body
+        label: Statement
+        type: text
+        required: true
+        description: 'Use $...$ for inline LaTeX and $$...$$ for display math.'
+      - name: links
+        label: Proof links
+        type: object
+        list: true
+        fields:
+          - name: type
+            label: Proof type
+            type: select
+            required: true
+            options:
+              values: [Lean, AI proof]
+          - {name: label, label: Link label, type: string, required: true}
+          - {name: url, label: Full URL, type: string, required: true}
+      - name: notes
+        label: Written proof or notes
+        type: text
+        description: Include an AI proof here if no links are supplied.
+      - name: members
+        label: Working group members
+        type: text
+        description: One name per line. The coordinator is included automatically.
+      - {name: contact, label: Coordinator name, type: string}
+      - name: email
+        label: Coordinator email
+        type: string
+        description: Public. Fill in both contact fields or leave both empty.
