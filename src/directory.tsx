@@ -110,8 +110,7 @@ export default function Directory({ entries }: { entries: Item[] }) {
           <canvas aria-hidden="true" />
           <h1>Symbolic Dynamics</h1>
           <p>
-            A list of AI-solved problems in symbolic dynamics, with links to
-            proofs and contacts for working groups.
+            A list of problems in symbolic dynamics with AI-produced proofs, with links to these proofs and contacts for working groups.
           </p>
         </div>
       </section>
@@ -136,7 +135,7 @@ export default function Directory({ entries }: { entries: Item[] }) {
           <>
             <div className="top">
               <div className="line">
-                <h2>{groups ? "Working groups" : "Solved problems"}</h2>
+                <h2>{groups ? "Working groups" : "Problems with AI-produced proofs"}</h2>
                 <span className="count">{list.length}</span>
               </div>
             </div>
