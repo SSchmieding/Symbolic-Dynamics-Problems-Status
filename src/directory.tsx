@@ -1,9 +1,13 @@
-import { useState, useEffect, useRef } from "react";
-import { Search, Mail, Code, Sparkles, X } from "lucide-react";
-import { MathText, type Item } from "./math";
+import { useState, useEffect } from "react";
+import { Search, Mail, Code, Sparkles } from "lucide-react";
+import { type Item } from "./math";
 import { pattern } from "./pattern";
-const types = (v: Item) =>
-  v.links.length ? [...new Set(v.links.map((l) => l.type))] : ["AI proof"];
+const page = (x: Item) => "./problems/" + encodeURIComponent(x.id) + "/";
+const types = (v: Item) => {
+  const found = new Set(v.links.map(link => link.type));
+  v.documents.forEach(d => { if (d.kind !== "Supporting material") found.add(d.kind); });
+  return found.size ? [...found] : ["AI proof"];
+};
 const names = (v: Item) => [
   ...new Set(
     [v.contact, ...v.members.split("\n")].map((n) => n.trim()).filter(Boolean),
@@ -23,7 +27,7 @@ export default function Directory({ entries }: { entries: Item[] }) {
     [q, query] = useState(""),
     [topic, filter] = useState(""),
     [kind, choose] = useState("");
-  const dialog = useRef<HTMLDialogElement>(null);
+
   useEffect(() => {
     const update = () => setHash(location.hash.slice(1));
     update();
@@ -41,10 +45,8 @@ export default function Directory({ entries }: { entries: Item[] }) {
     v = entries.find((x) => encodeURIComponent(x.id) === id),
     groups = view === "groups";
   useEffect(() => {
-    if (v) {
-      dialog.current?.showModal();
-      if (dialog.current) dialog.current.scrollTop = 0;
-    } else dialog.current?.close();
+    if (v && ["problem", "proof", "join"].includes(view))
+      location.replace(page(v) + (view === "join" ? "#group" : view === "proof" ? "#proofs" : ""));
   }, [v, view]);
   const reset = () => {
     query("");
@@ -55,21 +57,18 @@ export default function Directory({ entries }: { entries: Item[] }) {
     (x) =>
       (!topic || x.topic === topic) &&
       (!kind || types(x).includes(kind)) &&
-      [x.title, x.topic, x.statement, ...names(x)]
+      [x.title, x.topic, x.statement, x.status, ...names(x)]
         .join(" ")
         .toLowerCase()
         .includes(q.trim().toLowerCase()),
   );
-  const close = () => {
-    location.hash = hash.endsWith("/groups") ? "groups" : "problems";
-  };
   const badges = (x: Item) => (
     <div className="badges">
       {types(x).map((t) => (
         <a
           key={t}
           className="badge"
-          href={"#proof/" + encodeURIComponent(x.id)}
+          href={page(x) + "#proofs"}
         >
           {t === "Lean" ? <Code size={16} /> : <Sparkles size={16} />}
           {t}
@@ -200,26 +199,19 @@ export default function Directory({ entries }: { entries: Item[] }) {
                   </div>
                   {list.map((x) => {
                     const ns = names(x),
-                      join =
-                        "#join/" +
-                        encodeURIComponent(x.id) +
-                        (groups ? "/groups" : "");
+                      join = page(x) + "#group";
                     return (
                       <div key={x.id} className="row">
                         <div>
                           {
                             <a
                               className="title"
-                              href={
-                                "#problem/" +
-                                encodeURIComponent(x.id) +
-                                (groups ? "/groups" : "")
-                              }
+                              href={page(x)}
                             >
                               {x.title}
                             </a>
                           }
-                          <div className="topic">{x.topic}</div>
+                          <div className="topic">{x.topic}{x.status && " · " + x.status}</div>
                         </div>
                         {!groups && badges(x)}
                         {groups ? (
@@ -266,76 +258,6 @@ export default function Directory({ entries }: { entries: Item[] }) {
           </>
         )}
       </main>
-      <dialog
-        ref={dialog}
-        onCancel={close}
-        onClick={(e) => {
-          if (e.target === dialog.current) close();
-        }}
-      >
-        <div>
-          <button className="close" aria-label="Close" onClick={close}>
-            <X />
-          </button>
-          {v && (
-            <>
-              <span className="topic">{v.topic}</span>
-              <h2>{v.title}</h2>
-              {view !== "join" && (
-                <>
-                  <MathText value={v.statement} />
-                  <h3>Proofs</h3>
-                  {v.links.map((l, i) => (
-                    <p key={i}>
-                      <a href={l.url} target="_blank" rel="noopener noreferrer">
-                        {l.label}
-                      </a>{" "}
-                      · {l.type}
-                    </p>
-                  ))}
-                  {v.notes && <MathText value={v.notes} />}
-                </>
-              )}
-              <h3>Working group</h3>
-              {!names(v).length && "No group yet."}
-              {names(v).map((n) => (
-                <div className="line" key={n}>
-                  {avatar(n)}
-                  {n}
-                  {n === v.contact && " · Coordinator"}
-                </div>
-              ))}
-              {v.email && (
-                <p className="note">
-                  {v.email.endsWith("@example.org") ? (
-                    "Fictional sample contact · " + v.email
-                  ) : (
-                    <a
-                      href={
-                        "mailto:" +
-                        v.email +
-                        "?subject=" +
-                        encodeURIComponent("Working group: " + v.title) +
-                        "&body=" +
-                        encodeURIComponent(
-                          "Hello " +
-                            v.contact +
-                            ",\n\nI’d like to join the working group for “" +
-                            v.title +
-                            "”. How can I contribute?",
-                        )
-                      }
-                    >
-                      Email {v.contact} · {v.email}
-                    </a>
-                  )}
-                </p>
-              )}
-              {view === "join" && badges(v)}
-            </>
-          )}
-        </div>
-      </dialog>
       <footer className="wrap">
         <span>Symbolic Dynamics Proof Index</span>
         <a href="#about">About the index</a>

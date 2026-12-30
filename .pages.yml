@@ -1,3 +1,7 @@
+media:
+  input: public/uploads
+  output: /uploads
+  extensions: [pdf, zip, tex, lean, txt]
 content:
   - name: problems
     label: Problems
@@ -13,6 +17,10 @@ content:
         type: text
         required: true
         description: 'Use $...$ for inline LaTeX and $$...$$ for display math.'
+      - name: background
+        label: Background and references
+        type: text
+        description: Optional history, attribution and references. LaTeX is supported.
       - name: links
         label: Proof links
         type: object
@@ -29,7 +37,35 @@ content:
       - name: notes
         label: Written proof or notes
         type: text
-        description: Include an AI proof here if no links are supplied.
+        description: Include at least one proof link, written proof or uploaded proof.
+      - name: documents
+        label: Documents
+        type: object
+        list: true
+        fields:
+          - {name: title, label: Document title, type: string, required: true}
+          - name: file
+            label: Public file
+            type: file
+            required: true
+            options:
+              extensions: [pdf, zip, tex, lean, txt]
+          - name: kind
+            label: Document type
+            type: select
+            options:
+              values: [Supporting material, AI proof, Lean]
+            description: Select AI proof or Lean if this file is the proof.
+      - name: status
+        label: Working group status
+        type: select
+        options:
+          values:
+            - Awaiting review
+            - Working group forming
+            - Review in progress
+            - Review complete
+            - Expository paper available
       - name: members
         label: Working group members
         type: text

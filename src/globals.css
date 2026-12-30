@@ -579,3 +579,27 @@ dialog > div {
     max-width: 100%;
   }
 }
+
+.problem { padding: 48px 0 76px; overflow-wrap: anywhere; }
+.problem h1 { font-size: clamp(36px, 4.3vw, 56px); margin: 10px 0 38px; }
+.problem .topic { color: var(--blue); font-size: 16px; }
+.problem .columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(235px, 28%); gap: 7%; align-items: start; }
+.problem aside, .problem section { border-top: 1px solid var(--line); padding: 22px 0; }
+.problem h2 { font-size: 28px; margin-bottom: 14px; }
+.problem .math { font-size: 17px; line-height: 1.7; }
+.problem .resource { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 14px 0; }
+.problem a, footer a { color: var(--blue); }
+.problem a:hover, footer a:hover { text-decoration: underline; }
+.problem small { font-size: 14px; color: #51637b; }
+.problem .resource div small { display: block; margin-top: 3px; }
+.problem ul { list-style: none; padding: 0; }
+.problem li { padding: 5px 0; }
+.problem li small { display: block; }
+.problem .progress { color: #2055a1; font-size: 15px; }
+.problem aside p { margin: 12px 0; }
+@media (max-width: 760px) {
+  .problem .columns { display: block; }
+  .problem { padding: 28px 0; }
+  .problem h1 { margin-bottom: 24px; }
+  .problem .resource { flex-wrap: wrap; gap: 6px 16px; }
+}

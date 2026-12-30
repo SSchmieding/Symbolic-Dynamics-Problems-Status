@@ -33,3 +33,25 @@ test("incomplete contacts and unsupported URLs fail the build", () => {
     entry(sample.replace("coordinator@example.org", ""), "bad"),
   );
 });
+
+import { renderProblem } from "./problem-page.mjs";
+test("legacy entries get separate, self-contained problem pages", () => {
+  const page = renderProblem(entry(sample, "legacy"), "");
+  assert.match(page, /class="katex"/);
+  assert.match(page, /mailto:coordinator@example.org/);
+  assert.match(page, /https:\/\/example.org\/proof.lean/);
+  assert.doesNotMatch(page, /<h2>Documents/);
+});
+test("uploaded proofs, supporting files, background and status", () => {
+  const source = sample.replace(/links:[\s\S]*?\n---/, [
+    "status: Review in progress", "background: Earlier work & context",
+    "documents:", "  - title: Proof", "    file: /uploads/proof 1.pdf",
+    "    kind: AI proof", "  - title: Notes", "    file: /uploads/notes.zip", "---",
+  ].join("\n"));
+  const page = renderProblem(entry(source, "new"), "");
+  assert.match(page, /Review in progress/);
+  assert.match(page, /Earlier work &amp; context/);
+  assert.match(page, /download href="..\/..\/uploads\/proof%201.pdf"/);
+  assert.match(page, /uploads\/notes.zip/);
+  assert.throws(() => entry(source.replace("proof 1.pdf", "../private.pdf"), "bad"));
+});
