@@ -3,8 +3,9 @@ title: Characteristic Measures
 topic: Automorphisms of subshifts, invariant measures
 background: Appeared in a paper of Frisch-Tamuz, see https://arxiv.org/abs/1908.02930.
 notes: >-
-  Natural language proof compiled from lean found on
-  https://lefttosolve.com/p/arxiv-2101.12669#lean
+  General version proved here: every expansive homeomorphism admits a measure of
+  maximal entropy invariant under the stabilized automorphism group of the
+  system.
 documents:
   - title: Characteristic Measures
     file: /uploads/characteristic_measures_expansive_v2.pdf
