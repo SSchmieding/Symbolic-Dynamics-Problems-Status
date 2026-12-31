@@ -7,7 +7,7 @@ notes: >-
   https://lefttosolve.com/p/arxiv-2101.12669#lean
 documents:
   - title: Characteristic Measures
-    file: /uploads/characteristic_measures_of_maximal_entropy.pdf
+    file: /uploads/characteristic_measures_expansive_v2.pdf
     kind: AI proof
 ---
 Does every nonempty subshift over the group $\mathbb{Z}$ on a finite alphabet admit a Borel probability measure invariant under every automorphism of the subshift?
