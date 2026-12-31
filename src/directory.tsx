@@ -115,6 +115,13 @@ export default function Directory({ entries }: { entries: Item[] }) {
         </div>
       </section>
       <main className="wrap">
+        {!groups && view !== "about" && (
+          <p className="index-contact">
+            To join a working group reviewing one or more proofs or to add a new
+            problem, contact Scott Schmieding at{" "}
+            <a href="mailto:sks72747@psu.edu">sks72747@psu.edu</a>.
+          </p>
+        )}
         {view === "about" ? (
           <article>
             <h2>About the index</h2>
